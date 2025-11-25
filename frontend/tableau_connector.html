@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Blog Analytics Web Data Connector</title>
+  <script src="https://connectors.tableau.com/libs/tableauwdc-2.3.latest.js"></script>
+  <script>
+    const myConnector = tableau.makeConnector();
+
+    // Define the data schema
+    myConnector.getSchema = (schemaCallback) => {
+      const cols = [
+        { id: "id", dataType: tableau.dataTypeEnum.int },
+        { id: "title", dataType: tableau.dataTypeEnum.string },
+        { id: "author", dataType: tableau.dataTypeEnum.string },
+        { id: "views", dataType: tableau.dataTypeEnum.int },
+        { id: "likes", dataType: tableau.dataTypeEnum.int },
+        { id: "created_at", dataType: tableau.dataTypeEnum.datetime },
+      ];
+      const tableSchema = {
+        id: "blog_posts",
+        alias: "Blog Analytics",
+        columns: cols
+      };
+      schemaCallback([tableSchema]);
+    };
+
+    // Fetch data from your backend API
+    myConnector.getData = (table, doneCallback) => {
+      fetch("http://localhost:5000/api/analytics")
+        .then(response => response.json())
+        .then(data => {
+          table.appendRows(data);
+          doneCallback();
+        })
+        .catch(err => console.error("Data fetch error:", err));
+    };
+
+    tableau.registerConnector(myConnector);
+  </script>
+</head>
+
+<body>
+  <h3 style="font-family:sans-serif;">Blog Analytics Web Data Connector</h3>
+  <p>This connector pulls real-time data from your Node+Postgres API.</p>
+  <button onclick="tableau.connectionName='Blog Analytics'; tableau.submit();">
+    Connect to Blog Data
+  </button>
+</body>
+</html>

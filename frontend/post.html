@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>View Post</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="container mt-4">
+  <a href="index.html" class="btn btn-secondary mb-3">Back</a>
+  <div id="postContent" class="card">
+    <div class="card-body">
+      <h3 id="postTitle"></h3>
+      <p class="text-muted">By <span id="postAuthor"></span> | <span id="postDate"></span></p>
+      <p id="postText"></p>
+      <div>
+        <button id="likeBtn" class="btn btn-outline-primary">Like (<span id="likesCount">0</span>)</button>
+        <span class="ms-3">Views: <span id="viewsCount">0</span></span>
+      </div>
+      <a id="editLink" href="#" class="btn btn-warning mt-2">Edit Post</a>
+    </div>
+  </div>
+</div>
+
+<script src="js/main.js"></script>
+<script>
+  const postId = new URLSearchParams(window.location.search).get('id');
+  if (!postId) window.location.href = 'index.html';
+  fetchPost(postId);
+</script>
+</body>
+</html>
